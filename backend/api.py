@@ -143,3 +143,27 @@ def clear_alerts():
     from monitoring.alert_monitor import clear_events
     clear_events()
     return jsonify({"cleared": True})
+
+
+@api.get("/browser-test/download")
+def browser_test_download():
+    # A small uncached payload used by each visitor's browser to estimate
+    # throughput between that browser and this NetControl server.
+    from flask import make_response
+    import secrets
+    size = 2 * 1024 * 1024
+    response = make_response(secrets.token_bytes(size))
+    response.headers["Content-Type"] = "application/octet-stream"
+    response.headers["Content-Length"] = str(size)
+    response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    response.headers["Pragma"] = "no-cache"
+    return response
+
+
+@api.post("/browser-test/upload")
+def browser_test_upload():
+    # Consume the visitor's test payload without retaining its contents.
+    request.get_data(cache=False)
+    response = jsonify({"received": True})
+    response.headers["Cache-Control"] = "no-store"
+    return response

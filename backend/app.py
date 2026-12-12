@@ -9,6 +9,7 @@ def create_app():
         static_folder="../static"
     )
     app.config["SECRET_KEY"] = "change-this-local-development-key"
+    app.config["MAX_CONTENT_LENGTH"] = 1024 * 1024
     app.register_blueprint(pages)
     app.register_blueprint(api, url_prefix="/api")
     return app

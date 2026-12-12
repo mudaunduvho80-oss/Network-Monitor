@@ -68,3 +68,8 @@ The project can still be run locally:
 python run.py
 ```
 Open http://127.0.0.1:5000. To use the local-agent-to-cloud workflow, configure the environment variables and point `NETCONTROL_URL` to your deployed Render URL.
+
+
+## Public visitor browser monitoring
+
+The dashboard now runs connection checks in each visitor's browser. Download/upload figures measure transfer throughput between that browser and this Render service; they are not a certified ISP speed test and vary with Render region/load. Latency, jitter and failed-request percentage are approximate browser HTTP measurements to this service, not ICMP measurements to arbitrary internet hosts. Reports are stored in that visitor's browser localStorage and are not shared with other visitors. Browsers cannot enumerate private Wi-Fi devices, read router credentials, or reliably expose local IP/DNS details; those features still require a local agent or router integration.

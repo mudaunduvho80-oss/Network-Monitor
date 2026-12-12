@@ -1,24 +1,22 @@
 async function runConnectivityTest() {
   setText("internet-status", "Testing...");
-  try {
-    const data = await getJson("/api/connectivity");
-    setText("internet-status", data.connected ? "Reachable" : "Not reachable");
-    setText("ping-value", data.latency_ms == null ? "—" : `${data.latency_ms} ms`);
-  } catch (error) {
-    setText("internet-status", "Agent offline");
-    showToast("Start the local monitoring agent to run network tests.");
+  const times = []; let failed = 0;
+  for (let i = 0; i < 8; i++) {
+    const start = performance.now();
+    try {
+      const r = await fetch(`/api/status?latency=${Date.now()}-${i}`, { cache: "no-store" });
+      if (!r.ok) throw new Error();
+      await r.json(); times.push(performance.now() - start);
+    } catch (_) { failed++; }
   }
-  try {
-    const data = await getJson("/api/performance");
-    setText("packet-loss", data.packet_loss_percent == null ? "—" : `${data.packet_loss_percent}%`);
-    setText("jitter-value", data.jitter_ms == null ? "—" : `${data.jitter_ms} ms`);
-  } catch (error) {
-    setText("packet-loss", "Agent offline");
-    setText("jitter-value", "Agent offline");
-  }
+  const avg = times.length ? times.reduce((a,b)=>a+b,0)/times.length : null;
+  const jitter = times.length > 1 ? times.slice(1).reduce((s,v,i)=>s+Math.abs(v-times[i]),0)/(times.length-1) : null;
+  setText("internet-status", avg == null ? "Unavailable" : "Connected to NetControl");
+  setText("ping-value", avg == null ? "—" : `${avg.toFixed(0)} ms`);
+  setText("packet-loss", `${(failed / 8 * 100).toFixed(1)}%`);
+  setText("jitter-value", jitter == null ? "—" : `${jitter.toFixed(1)} ms`);
 }
 document.addEventListener("DOMContentLoaded", () => {
   runConnectivityTest();
   document.getElementById("run-connectivity")?.addEventListener("click", runConnectivityTest);
-  window.setInterval(runConnectivityTest, 30000);
 });
