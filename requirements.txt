@@ -1,2 +1,4 @@
 Flask>=3.0,<4.0
-gunicorn
+gunicorn>=22.0
+requests>=2.32
+speedtest-cli>=2.1.3

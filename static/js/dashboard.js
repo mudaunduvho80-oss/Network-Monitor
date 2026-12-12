@@ -13,24 +13,41 @@ async function loadDashboard() {
   try {
     const result = await getJson("/api/connectivity");
     setText("internet-status", result.connected ? "Connected" : "Not reachable");
-    setText("ping-value", result.latency_ms === null ? "—" : `${result.latency_ms} ms`);
+    setText("ping-value", result.latency_ms == null ? "—" : `${result.latency_ms} ms`);
   } catch (error) {
-    setText("internet-status", "Check failed");
+    setText("internet-status", "Agent offline");
   }
   try {
     const result = await getJson("/api/devices");
-    setText("device-count", result.devices.length);
-    renderDeviceRows("dashboard-devices", result.devices.slice(0, 6));
+    const devices = result.devices || [];
+    setText("device-count", devices.length);
+    renderDeviceRows("dashboard-devices", devices.slice(0, 6));
     const status = document.getElementById("dashboard-scan-status");
-    if (status) status.textContent = result.warning || `Network ${result.network || "unavailable"} · Last scan: ${new Date(result.scanned_at).toLocaleTimeString()}`;
+    if (status) status.textContent = result.warning || `Network ${result.network || "unavailable"} · Last scan: ${result.scanned_at ? new Date(result.scanned_at).toLocaleTimeString() : "unknown"}`;
   } catch (error) {
+    setText("device-count", "—");
     renderDeviceRows("dashboard-devices", []);
-    setText("dashboard-scan-status", "Device discovery failed.");
+    setText("dashboard-scan-status", "Local monitoring agent is not connected.");
+  }
+  try {
+    const performance = await getJson("/api/performance");
+    setText("packet-loss", performance.packet_loss_percent == null ? "Not available" : `${performance.packet_loss_percent}%`);
+    setText("jitter-value", performance.jitter_ms == null ? "Not available" : `${performance.jitter_ms} ms`);
+  } catch (error) {
+    setText("packet-loss", "Agent offline");
+    setText("jitter-value", "Agent offline");
+  }
+  try {
+    const bandwidth = await getJson("/api/bandwidth");
+    setText("download-speed", bandwidth.download_mbps == null ? "Testing..." : `${bandwidth.download_mbps} Mbps`);
+    setText("upload-speed", bandwidth.upload_mbps == null ? "Testing..." : `${bandwidth.upload_mbps} Mbps`);
+  } catch (error) {
+    setText("download-speed", "Agent offline");
+    setText("upload-speed", "Agent offline");
   }
 }
 document.addEventListener("DOMContentLoaded", () => {
   loadDashboard();
   document.getElementById("refresh-network")?.addEventListener("click", loadDashboard);
-  // Re-check device visibility every 20 seconds while the dashboard is open.
   window.setInterval(loadDashboard, 20000);
 });

@@ -30,8 +30,8 @@
 <section class="stats-grid">
   <article class="stat-card"><span class="stat-label">Devices Responding</span><strong id="device-count">—</strong><small>Live local-network discovery</small></article>
   <article class="stat-card"><span class="stat-label">Internet Status</span><strong id="internet-status">Checking...</strong><small>Reachability test</small></article>
-  <article class="stat-card"><span class="stat-label">Download Speed</span><strong>—</strong><small>Speed test not connected</small></article>
-  <article class="stat-card"><span class="stat-label">Upload Speed</span><strong>—</strong><small>Speed test not connected</small></article>
+  <article class="stat-card"><span class="stat-label">Download Speed</span><strong id="download-speed">Waiting...</strong><small>Latest local speed test</small></article>
+  <article class="stat-card"><span class="stat-label">Upload Speed</span><strong id="upload-speed">Waiting...</strong><small>Latest local speed test</small></article>
 </section>
 <section class="content-grid">
   <article class="panel">
@@ -48,14 +48,14 @@
   <article class="panel">
     <div class="panel-heading"><div><h2>Network Performance</h2><p>Basic connectivity test</p></div></div>
     <div class="metric-line"><span>Ping response</span><strong id="ping-value">—</strong></div>
-    <div class="metric-line"><span>Packet loss</span><strong>Not measured</strong></div>
-    <div class="metric-line"><span>Jitter</span><strong>Not measured</strong></div>
+    <div class="metric-line"><span>Packet loss</span><strong id="packet-loss">Waiting...</strong></div>
+    <div class="metric-line"><span>Jitter</span><strong id="jitter-value">Waiting...</strong></div>
     
   </article>
 </section>
 <section class="content-grid">
   <article class="panel">
-    <div class="panel-heading"><div><h2>Devices visible on this computer</h2><p>Devices responding to discovery checks</p></div><a class="text-link" href="{{ url_for('pages.devices') }}">View all</a></div>
+    <div class="panel-heading"><div><h2>Connected devices reported by your laptop</h2><p>Local agent discovery results</p></div><a class="text-link" href="{{ url_for('pages.devices') }}">View all</a></div>
     <p class="muted-note" id="dashboard-scan-status">Scanning your local network...</p>
     <div class="table-wrap"><table><thead><tr><th>IP Address</th><th>MAC Address</th><th>Entry Type</th></tr></thead><tbody id="dashboard-devices"><tr><td colspan="3">Loading devices...</td></tr></tbody></table></div>
   </article>

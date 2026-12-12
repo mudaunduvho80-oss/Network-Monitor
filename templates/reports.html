@@ -27,7 +27,14 @@
     <main class="main-content">
       <header class="topbar"><div><span class="eyebrow">MUD AU NETWORK CONTROL</span><h1>Reports</h1><p>Prepare network activity summaries</p></div><div class="topbar-status"><span class="status-dot"></span> Administrator</div></header>
       <div class="page-content">
-<section class="panel"><div class="panel-heading"><div><h2>Network reports</h2><p>Report export will be added after data collection and history storage are implemented.</p></div></div><div class="empty-state"><div class="empty-icon">▤</div><h3>No report data yet</h3><p>NetControl does not currently store monitoring history.</p></div></section>
+<section class="panel">
+  <div class="panel-heading"><div><h2>Network reports</h2><p>Download collected network monitoring snapshots as a CSV report.</p></div><a class="btn" href="/api/reports/download">Download CSV report</a></div>
+  <div class="stats-grid">
+    <article class="stat-card"><span class="stat-label">Collected snapshots</span><strong id="report-count">0</strong><small>Received from your local agent</small></article>
+    <article class="stat-card"><span class="stat-label">Agent status</span><strong id="report-agent-status">Checking...</strong><small id="report-last-update">Waiting for data</small></article>
+  </div>
+  <p class="muted-note" id="report-status">Reports are collected while your laptop agent is running and connected to Render.</p>
+</section>
 </div>
       <footer class="footer">NetControl · Local network dashboard · Development version</footer>
     </main>

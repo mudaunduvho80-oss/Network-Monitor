@@ -25,12 +25,14 @@
             </aside>
     </aside>
     <main class="main-content">
-      <header class="topbar"><div><span class="eyebrow">MUD AU NETWORK CONTROL</span><h1>Network Performance</h1><p>Connectivity and response checks</p></div><div class="topbar-status"><span class="status-dot"></span> Administrator</div></header>
+      <header class="topbar"><div><span class="eyebrow">MUD AU NETWORK CONTROL</span><h1>Network Performance</h1><p>Connectivity, packet loss and jitter measured by your local agent</p></div><div class="topbar-status"><span class="status-dot"></span> Administrator</div></header>
       <div class="page-content">
 <section class="panel">
   <div class="panel-heading"><div><h2>Connectivity test</h2><p>Checks whether a public test address responds to a ping.</p></div><button class="btn" id="run-connectivity">Run test</button></div>
   <div class="performance-result"><span>Internet reachability</span><strong id="internet-status">Not tested</strong></div>
   <div class="performance-result"><span>Response time</span><strong id="ping-value">—</strong></div>
+  <div class="performance-result"><span>Packet loss</span><strong id="packet-loss">Waiting for agent</strong></div>
+  <div class="performance-result"><span>Jitter</span><strong id="jitter-value">Waiting for agent</strong></div>
   <p class="muted-note">This is a basic ping check, not a download/upload speed test or a full latency-quality assessment.</p>
 </section>
 </div>
