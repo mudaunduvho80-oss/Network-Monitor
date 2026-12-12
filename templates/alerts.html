@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mudau Network Control local network dashboard">
+  <title>Alerts | NetControl</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">N</div><div><strong>NetControl</strong><small>NETWORK MANAGEMENT</small></div></div>
+      <nav class="nav-menu"><a class="nav-link " href="{{ url_for('pages.dashboard') }}"><span class="nav-icon">⌂</span><span>Dashboard</span></a>
+        <a class="nav-link " href="{{ url_for('pages.devices') }}"><span class="nav-icon">▦</span><span>Devices</span></a>
+        <a class="nav-link " href="{{ url_for('pages.topology') }}"><span class="nav-icon">⌘</span><span>Network Topology</span></a>
+        <a class="nav-link " href="{{ url_for('pages.router') }}"><span class="nav-icon">⚙</span><span>Router Management</span></a>
+        <a class="nav-link active" href="{{ url_for('pages.bandwidth') }}"><span class="nav-icon">⇅</span><span>Bandwidth</span></a>
+        <a class="nav-link " href="{{ url_for('pages.performance') }}"><span class="nav-icon">◷</span><span>Network Performance</span></a>
+        <a class="nav-link " href="{{ url_for('pages.security') }}"><span class="nav-icon">◈</span><span>Security</span></a>
+        <a class="nav-link active" href="{{ url_for('pages.alerts') }}"><span class="nav-icon">⚑</span><span>Alerts</span></a>
+        <a class="nav-link " href="{{ url_for('pages.reports') }}"><span class="nav-icon">▤</span><span>Reports</span></a>
+        <a class="nav-link " href="{{ url_for('pages.settings') }}"><span class="nav-icon">☷</span><span>Settings</span></a></nav>
+              <div class="sidebar-footer"><span class="status-dot"></span> Local application</div>
+            </aside>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><div><span class="eyebrow">MUD AU NETWORK CONTROL</span><h1>Alerts</h1><p>Review network events and notices</p></div><div class="topbar-status"><span class="status-dot"></span> Administrator</div></header>
+      <div class="page-content">
+<section class="panel">
+  <div class="panel-heading"><div><h2>Network alerts</h2><p>Automatic internet connectivity monitoring · checks every 5 seconds</p></div><button class="btn" id="clear-alerts">Clear history</button></div>
+  <div class="stats-grid" style="margin-bottom:22px">
+    <div class="stat-card"><span>Internet status</span><strong id="alert-online-status">Checking...</strong><small id="alert-last-check">Waiting for first check</small></div>
+    <div class="stat-card"><span>Connection latency</span><strong id="alert-latency">--</strong><small>Ping to 1.1.1.1</small></div>
+    <div class="stat-card"><span>Monitoring interval</span><strong>5 sec</strong><small>While this page is open</small></div>
+  </div>
+  <div id="alert-feedback" class="notice" aria-live="polite">Starting connectivity monitoring...</div>
+  <div class="panel-heading" style="margin-top:24px"><div><h2>Alert history</h2><p>Connection changes detected by NetControl</p></div></div>
+  <div class="table-wrap"><table><thead><tr><th>Severity</th><th>Event</th><th>Details</th><th>Time</th></tr></thead><tbody id="alerts-list"><tr><td colspan="4">Waiting for monitoring data...</td></tr></tbody></table></div>
+  <p class="muted-note">Monitoring runs while the local server is running and this page remains open. Alert history resets when the server restarts.</p>
+</section>
+</div>
+      <footer class="footer">NetControl · Local network dashboard · Development version</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/alerts.js') }}"></script>
+</body>
+</html>

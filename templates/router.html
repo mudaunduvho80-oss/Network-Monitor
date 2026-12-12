@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mudau Network Control local network dashboard">
+  <title>Router Management | NetControl</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">N</div><div><strong>NetControl</strong><small>NETWORK MANAGEMENT</small></div></div>
+      <nav class="nav-menu"><a class="nav-link " href="{{ url_for('pages.dashboard') }}"><span class="nav-icon">⌂</span><span>Dashboard</span></a>
+        <a class="nav-link " href="{{ url_for('pages.devices') }}"><span class="nav-icon">▦</span><span>Devices</span></a>
+        <a class="nav-link " href="{{ url_for('pages.topology') }}"><span class="nav-icon">⌘</span><span>Network Topology</span></a>
+        <a class="nav-link " href="{{ url_for('pages.router') }}"><span class="nav-icon">⚙</span><span>Router Management</span></a>
+        <a class="nav-link active" href="{{ url_for('pages.bandwidth') }}"><span class="nav-icon">⇅</span><span>Bandwidth</span></a>
+        <a class="nav-link " href="{{ url_for('pages.performance') }}"><span class="nav-icon">◷</span><span>Network Performance</span></a>
+        <a class="nav-link " href="{{ url_for('pages.security') }}"><span class="nav-icon">◈</span><span>Security</span></a>
+        <a class="nav-link " href="{{ url_for('pages.alerts') }}"><span class="nav-icon">⚑</span><span>Alerts</span></a>
+        <a class="nav-link " href="{{ url_for('pages.reports') }}"><span class="nav-icon">▤</span><span>Reports</span></a>
+        <a class="nav-link " href="{{ url_for('pages.settings') }}"><span class="nav-icon">☷</span><span>Settings</span></a></nav>
+              <div class="sidebar-footer"><span class="status-dot"></span> Local application</div>
+            </aside>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><div><span class="eyebrow">MUD AU NETWORK CONTROL</span><h1>Router Management</h1><p>Router details and management readiness</p></div><div class="topbar-status"><span class="status-dot"></span> Administrator</div></header>
+      <div class="page-content">
+<section class="panel">
+  <div class="panel-heading"><div><h2>Router information</h2><p>Basic gateway information detected from your computer</p></div><button class="btn" id="refresh-router">Refresh</button></div>
+  <div class="info-grid"><div><span>Default Gateway</span><strong id="router-ip">Loading...</strong></div><div><span>Local IP</span><strong id="local-ip">Loading...</strong></div><div><span>Subnet Mask</span><strong id="subnet-mask">Loading...</strong></div><div><span>DNS Server</span><strong id="dns-server">Loading...</strong></div></div>
+  <div class="panel-heading" style="margin-top:24px"><div><h2>Router access</h2><p>Open a web administration page detected on your router</p></div><button class="btn" id="check-router">Check access</button></div>
+  <p class="muted-note" id="router-access-status" aria-live="polite">Checking common management ports...</p>
+  <div class="info-grid" id="router-links"><div><span>Management page</span><strong>Checking...</strong></div></div>
+  <div class="notice"><strong>Router sign-in</strong><p>NetControl opens the router's own login page. Use credentials authorised by the router owner. Available settings depend on the router model, firmware and supported interface. NetControl does not bypass authentication or change settings automatically.</p></div>
+</section>
+</div>
+      <footer class="footer">NetControl · Local network dashboard · Development version</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/router.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+// Report generation will be implemented after network history storage is available.

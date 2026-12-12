@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mudau Network Control local network dashboard">
+  <title>Bandwidth | NetControl</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">N</div><div><strong>NetControl</strong><small>NETWORK MANAGEMENT</small></div></div>
+      <nav class="nav-menu"><a class="nav-link " href="{{ url_for('pages.dashboard') }}"><span class="nav-icon">⌂</span><span>Dashboard</span></a>
+<a class="nav-link " href="{{ url_for('pages.devices') }}"><span class="nav-icon">▦</span><span>Devices</span></a>
+<a class="nav-link " href="{{ url_for('pages.topology') }}"><span class="nav-icon">⌘</span><span>Network Topology</span></a>
+<a class="nav-link " href="{{ url_for('pages.router') }}"><span class="nav-icon">⚙</span><span>Router Management</span></a>
+<a class="nav-link active" href="{{ url_for('pages.bandwidth') }}"><span class="nav-icon">⇅</span><span>Bandwidth</span></a>
+<a class="nav-link " href="{{ url_for('pages.performance') }}"><span class="nav-icon">◷</span><span>Network Performance</span></a>
+<a class="nav-link " href="{{ url_for('pages.security') }}"><span class="nav-icon">◈</span><span>Security</span></a>
+<a class="nav-link " href="{{ url_for('pages.alerts') }}"><span class="nav-icon">⚑</span><span>Alerts</span></a>
+<a class="nav-link " href="{{ url_for('pages.reports') }}"><span class="nav-icon">▤</span><span>Reports</span></a>
+<a class="nav-link " href="{{ url_for('pages.settings') }}"><span class="nav-icon">☷</span><span>Settings</span></a></nav>
+      <div class="sidebar-footer"><span class="status-dot"></span> Local application</div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><div><span class="eyebrow">MUDAU NETWORK CONTROL</span><h1>Bandwidth</h1><p>Bandwidth monitoring workspace</p></div><div class="topbar-status"><span class="status-dot"></span> Administrator</div></header>
+      <div class="page-content">
+<section class="panel">
+  <div class="panel-heading"><div><h2>Bandwidth monitoring</h2><p>Traffic measurement is not yet connected.</p></div></div>
+  <div class="empty-state"><div class="empty-icon">⇅</div><h3>Bandwidth monitor is awaiting a data source</h3><p>System-wide traffic can be measured on this computer. Per-device traffic generally requires router or network equipment support such as SNMP or flow data.</p></div>
+</section>
+</div>
+      <footer class="footer">NetControl · Local network dashboard · Development version</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/bandwidth.js') }}"></script>
+</body>
+</html>

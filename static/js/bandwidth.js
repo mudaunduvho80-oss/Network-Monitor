@@ -1,0 +1,1 @@
+// Bandwidth measurement will be implemented in a later development stage.
